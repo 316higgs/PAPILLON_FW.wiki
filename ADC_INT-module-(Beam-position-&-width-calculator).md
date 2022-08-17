@@ -645,8 +645,7 @@ mult_gen_2 SquareBeamPosition (
 ```
 ![Untitled 16](https://user-images.githubusercontent.com/58967550/185027983-704c7878-8490-4b5a-ba15-4e838d6cd48b.png)
 |:--|
-| *`SumQstrip_x_xstrip`の計算が終わると`WeightSumStandby`はOFFになり、その後1クロック飛ばして`eavr`が立ち上がるが、`eavr & (~EndDivider)`がONになると1クロック後に`StartDelayPos`が立ち上がる。
-また位置計算のための割り算が終わると`EndDivider`が立ち上がり、それによって`DelayPosStandby`はOFFになる。`DelayPosStandby & StartDelayPos`がONになるとビーム位置の2乗`BeamPosSquare`の計算を行なう。ここでは最終的なビーム位置の計算結果は-14で、それが得られた後に計算された2乗の値`BeamPosSquare`は(-14)×(-14) = 196と正しく計算されている。* |
+| *`SumQstrip_x_xstrip`の計算が終わると`WeightSumStandby`はOFFになり、その後1クロック飛ばして`eavr`が立ち上がるが、`eavr & (~EndDivider)`がONになると1クロック後に`StartDelayPos`が立ち上がる。<br>また位置計算のための割り算が終わると`EndDivider`が立ち上がり、それによって`DelayPosStandby`はOFFになる。`DelayPosStandby & StartDelayPos`がONになるとビーム位置の2乗`BeamPosSquare`の計算を行なう。ここでは最終的なビーム位置の計算結果は-14で、それが得られた後に計算された2乗の値`BeamPosSquare`は(-14)×(-14) = 196と正しく計算されている。* |
 
 これで幅計算のための準備ができたので次からビーム幅の計算に移る。
 
@@ -838,8 +837,7 @@ assign INT_INTERLOCK       = status_Interlock;
 ```
 ![Untitled 21](https://user-images.githubusercontent.com/58967550/185030668-f4bd5312-08f2-4596-b7d3-06d37b8f0281.png)
 |:--|
-| *`CompareNow`がONになった次のクロックで`StartInterlock`がONになり、`beamintensity`がONの場合計算結果を用いたインターロックの判定を行なう。今の場合位置によるインターロック`PosInterlock`、幅による`WidInterlock`共にOFFで外部からのインターロック`RegInterlock`と直前のインターロック`status_Interlock`も共にOFFのため最終的なインターロックはOFFになる。
-またインターロック状態とビーム位置・幅の計算結果を`INT_INTERLOCK`, `BEAM_POSITION`, `BEAM_WIDTH`に出力する。* |
+| *`CompareNow`がONになった次のクロックで`StartInterlock`がONになり、`beamintensity`がONの場合計算結果を用いたインターロックの判定を行なう。今の場合位置によるインターロック`PosInterlock`、幅による`WidInterlock`共にOFFで外部からのインターロック`RegInterlock`と直前のインターロック`status_Interlock`も共にOFFのため最終的なインターロックはOFFになる。<br>またインターロック状態とビーム位置・幅の計算結果を`INT_INTERLOCK`, `BEAM_POSITION`, `BEAM_WIDTH`に出力する。* |
 
 ### 12. Closing ADC_INT module
 
