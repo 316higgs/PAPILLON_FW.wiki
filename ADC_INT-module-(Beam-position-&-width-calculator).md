@@ -1,10 +1,10 @@
 # PAPILLON FW: Beam Position & Width Calculator
 
 # Contents
-### - [Firmware Design](https://github.com/316higgs/PAPILLON_FW/wiki/_new#firmware-design)
-### - [I/O](https://github.com/316higgs/PAPILLON_FW/wiki/_new#io)
-### - [Signals](https://github.com/316higgs/PAPILLON_FW/wiki/_new#signals)
-### - [IP](https://github.com/316higgs/PAPILLON_FW/wiki/_new#ip)
+### - [Firmware Design](https://github.com/316higgs/PAPILLON_FW/wiki/ADC_INT-module-(Beam-position-&-width-calculator)#firmware-design)
+### - [I/O](https://github.com/316higgs/PAPILLON_FW/wiki/ADC_INT-module-(Beam-position-&-width-calculator)#io)
+### - [Signals](https://github.com/316higgs/PAPILLON_FW/wiki/ADC_INT-module-(Beam-position-&-width-calculator)#signals)
+### - [IP](https://github.com/316higgs/PAPILLON_FW/wiki/ADC_INT-module-(Beam-position-&-width-calculator)#ip)
 
 # Firmware Design
 
