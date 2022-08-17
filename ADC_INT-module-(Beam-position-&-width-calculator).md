@@ -485,7 +485,7 @@ $Q_{\mathrm{ch}}x_{\mathrm{ch}}^2$を計算することができる。
 $Q_{\mathrm{ch}}x_{\mathrm{ch}}$(`Qstrip_x_xstrip`)を`Delayed_Qstrip_x_xstrip`としてコピーしておく。
 
 ここにもう一個(ちゃんとchが同期した)ストリップ位置を掛けることで
-$Q_{\mathrm{ch}}x_{\mathrm{ch}}^2$を得ることができるが、そのために`StartSum`($\sum_{\mathrm{ch}}Q_{\mathrm{ch}}$の計算中を示すフラグ)がONになっている間にストリップ位置`xstrip`をコピーしておく。しかし
+$Q_{\mathrm{ch}}x_{\mathrm{ch}}^2$を得ることができるが、そのために`StartSum`( $\sum_{\mathrm{ch}}Q_{\mathrm{ch}}$の計算中を示すフラグ)がONになっている間にストリップ位置`xstrip`をコピーしておく。しかし
 $\sum_{\mathrm{ch}}Q_{\mathrm{ch}}x_{\mathrm{ch}}$の計算(5. Integration of Accumulated Singal Quantities for 24 Channels)で説明したように、`Qstrip_x_xstrip`はDSPのパイプラインステージを5に設定しているため結果の出力に5クロックだけ遅延が生じている。これによって`xstrip`のコピーには1クロックだけ遅らせただけでは`Qstrip_x_xstrip`と同じchを見ることができず、計5クロック遅らせたもの(`xstripcopy_4th`)を使うべきである([ファームウェアの該当箇所](https://github.com/316higgs/PAPILLON_FW/blob/6787119781806ddae3bab32262212cd09f867e72/PAPILLON_v20220812/PAPILLON_v20220812.srcs/sources_1/imports/sources_1/imports/sources_1/new/ADC_INT.v#L935-L988))。結果として`xstripcopy_4th`と`Qstrip_x_xstrip`が同じchを見ていて、
 $Q_{\mathrm{ch}}x_{\mathrm{ch}}^2$を計算するためにそれぞれ1クロックずつdelayさせた`Delayed_xstrip`と`Delayed_Qstrip_x_xstrip`を計算に用いる。
 
