@@ -17,8 +17,7 @@
 **Firmware Design Tool: Vivado v2019.2 HL design edition**
 
 
-<details>
-<summary>1. Initialization of Signal (Starting ADC_INT module)</summary>
+### 1. Initialization of Signal (Starting ADC_INT module)
 
 ADC_INT moduleが呼ばれるとまず`sRST`が最初に立ち上がり、`initADC_INT`が立ち上がる。ここで`initADC_INT`が立ち上がったことで各信号が初期化され、`initADC_INT`は`WRITE_ENABLE`が立ち上がるとOFFになる。
 
@@ -41,8 +40,7 @@ end
 | *最初にADC_INT moduleのinputとして`sRST`がONになると`init_ADC_INT`がONになり、これによって以降の計算で用いる各信号が初期化される。`sRST`がOFFになってから13クロック置いて`WRITE_ENABLE`がONになり、これを見て`initADC_INT`はOFFに、`intwe`はONになる。`intwe`がONになったことでSSEMから入力された波形の読み込みを開始する。* |
 </details>
 
-<details>
-<summary>2. Pedestal Calculation</summary>
+### 2. Pedestal Calculation
 
 各信号の初期化を終えたあと、ADC_SiTCP_RAWモジュール内で波形の読み込みが始まることで立ち上がる`WRITE_ENABLE`を見て`intwe`が立ち上がる。このタイミングでSSEMからの波形情報を取り込んで計算に使うが、まずは各chのペデスタルを計算する。PAPILLONボードに実装されたADC chipの設定は
 **80 MHzで640サンプルをサンプリングする(8 usecのtime windowに相当)**
@@ -123,10 +121,8 @@ end
 ![Untitled 3](https://user-images.githubusercontent.com/58967550/185022446-675e6f02-4035-4646-9b17-77004c3b1161.png)
 |:--|
 | *64サンプルの足しあげが終わった後`FinPedCal`がONになり、この後各ch一斉にbitシフトにより割り算を行なうことでペデスタルの計算をする。ここでは0ch目の信号量`SumRawWD00`が130,171で、これをサンプル数の64で割った2,034が`pedestal00`に出力されている。ここで割り算の結果は四捨五入を考慮している。ペデスタルの計算が終わると`DecidedPed`がONになり、この後は計算したペデスタルと後ろ576サンプルを用いてビーム位置・幅計算を進めていく。* |
-</details>
 
-<details>
-<summary>3. Accumulation of Signal Quantities</summary>
+### 3. Accumulation of Signal Quantities
 
 `initADC_INT`によって残り576サンプルの積算信号量をするため`IntQNow`はONになり初期化時点からスタンバイ状態にある。ペデスタル計算が終わった後、`DecidePed`がONになることで実際に残り576サンプルの信号量の足しあげが始まる。ここでの信号量の足しあげはペデスタル計算の時と同様で`CountClk`がクロックを数え、`CountCal`がサンプル数を数えていて、生の波高`RawWDXX`からペデスタル`pedestalXX`を引いたもの`WDXX`を2クロックおきに`sumQXX`として足しあげていく(`CountClk==1`の時に1クロック遅れて`WDXX`を足していく)。
 
@@ -172,10 +168,8 @@ end
 | *`DecidedPed`が立ち上がるともともと初期化した時からONになってた`IntQNow`とのANDがONになり、これによって残り576サンプルを用いた積算信号量の計算が始まる。基本的にはペデスタル計算の時と同じように2クロックおきで波高を足しあげていくが、直前に計算したペデスタルを引いた波高を足しあげている点に違いがある。例えば今の場合0ch目のペデスタル`pedestal00`は2,034と計算されていて、`WD00`は(モニタリング用に導入された)`DelayedRawWD00`からこの2,034を引いた値になっていることがわかる。そして`sumQ00`は2クロックおきにこの`WD00`を足しあげて0→-1→-2と変化していることも確認できる。* |
 
 ここで端のストリップほどundershootを起こしやすいことから積算した信号量は比較的小さい値を持つ傾向にあり、このような小さい積算信号量をもつストリップもビーム位置計算に用いると計算結果の精度が落ちることがわかっている。そこで「**積算値が1200よりも小さいストリップの積算信号量は使わない**」という選別を次に行なう。
-</details>
 
-<details>
-<summary>4. Selection of Accumulated Signal Quantities</summary>
+### 4. Selection of Accumulated Signal Quantities
 
 信号量の積算が終わるとビーム位置・幅計算の開始を示す`StartCal`が立ち上がる。Undershootを起こしやすい端のストリップを計算から除くため積算信号量の選別を行なうが、選別のスタンバイを示す信号`LongQstripNow`が初期化でONになっておりそこに合わせて`StartCal`がONになることで実際に選別を開始する。
 
@@ -270,10 +264,8 @@ end
 
 また選別と並行して`StartCal`が立ち上がると`StartSum`も1クロック遅れて立ち上がり、これにより選別された積算信号量をch間で足し上げ、ビーム位置計算(加重平均)における分母
 $\sum Q_{\mathrm{ch}}$の計算が次に進められる。
-</details>
 
-<details>
-<summary>5. Integration of Accumulated Singal Quantities for 24 Channels</summary>
+### 5. Integration of Accumulated Singal Quantities for 24 Channels
 
 $Q_{\mathrm{ch}}$の選別と並行してビーム位置を計算するために
 $\sum Q_{\mathrm{ch}}$の計算を進めていく。足しあげのスタンバイを示す`SumStandby`は初期化でONになり、そこに計算開始を示す`StartSum`がONになることで実際に足しあげが始まる。`StartSum`はビーム位置計算開始を表す`StartCal`に1クロック遅れて同期しており、`SumStandy`の立ち下がりは`LongQstripNow`の立ち下がりに1クロック遅れて同期している。
@@ -427,10 +419,8 @@ end
 ![Untitled 10](https://user-images.githubusercontent.com/58967550/185025779-79bf854b-3ac2-4aca-aa46-bd619e4f138d.png)
 |:--|
 | *`WeightSumStandby & StartWeightSum`がONになると`Qstrip_x_xstrip`を1クロック遅れて追いかけながら`SumQstrip_x_xstrip`として足しあげていく。この場合ch.10-13の-4,822,792 - 5,942,664 + 8,028,957 + 1,714,347を足しあげて`SumQstrip_x_xstrip`は-1,022,152を出力している。* |
-</details>
 
-<details>
-<summary>6. Caluculation of Beam Position $X$ </summary>
+### 6. Caluculation of Beam Position $X$
 
 ビーム位置は加重平均
 
@@ -483,10 +473,8 @@ $$
 
 で計算される(
 $X$周りのRMSを計算している)。実際のFWでは最右の表式で計算を実装している。これを計算するためにビーム位置の2乗などを次に計算していく。
-</details>
 
-<details>
-<summary>7. Get $\sum_{\mathrm{ch}}Q_{\mathrm{ch}}x_{\mathrm{ch}}^2$ for Beam Width Calculation</summary>
+### 7. Get $\sum_{\mathrm{ch}}Q_{\mathrm{ch}}x_{\mathrm{ch}}^2$ for Beam Width Calculation
 
 $\sum_{\mathrm{ch}}Q_{\mathrm{ch}}x_{\mathrm{ch}}$の計算(5. Integration of Accumulated Singal Quantities for 24 Channels)で見たように
 $Q_{\mathrm{ch}}x_{\mathrm{ch}}$(`Qstrip_x_xstrip`)の計算は`SumStandby & StartSum`がONになっている間行なわれる。これをコピーし、もう一個chが同期した
@@ -568,10 +556,8 @@ end
 |:--|
 | *`SquareWeightStandby & StartSquareWeight`がONになっている間`xstrip2_x_Qstrip`を足しあげていく。
 ここではch.10-13の3,048,004,544 + 1,081,564,848 + 2,143,731,519 + 1,229,186,799 = 7,502,487,710が`Sumxstrip2_x_Qstrip`として出力されている。* |
-</details>
 
-<details>
-<summary>8. Get $\sum_{\mathrm{ch}}Q_{\mathrm{ch}}x_{\mathrm{ch}}^2 / \sum_{\mathrm{ch}}Q_{\mathrm{ch}}$ for Beam Width Calculation</summary>
+### 8. Get $\sum_{\mathrm{ch}}Q_{\mathrm{ch}}x_{\mathrm{ch}}^2 / \sum_{\mathrm{ch}}Q_{\mathrm{ch}}$ for Beam Width Calculation
 
 次に得られた`Sumxstrip2_x_Qstrip`と`SumQstrip`を割り算することで幅計算のルートの中にある
 $\sum_{\mathrm{ch}}Q_{\mathrm{ch}}x_{\mathrm{ch}}^2 / \sum_{\mathrm{ch}}Q_{\mathrm{ch}}$を計算していく。
@@ -607,10 +593,8 @@ divider CalPartBeamWidth(
 これで
 $\sum_{\mathrm{ch}}Q_{\mathrm{ch}}x_{\mathrm{ch}}^2 / \sum_{\mathrm{ch}}Q_{\mathrm{ch}}$の計算ができたが、幅を計算するためには位置計算の結果の2乗
 $X^2$が必要になるため次にこれを計算する。
-</details>
 
-<details>
-<summary>9. Squared Beam Position $X^2$ for Beam Width Calculation</summary>
+### 9. Squared Beam Position $X^2$ for Beam Width Calculation
 
 ビーム位置のための割り算が終わり`EndDivider`が立ち上がると次にビーム位置の2乗
 $X^2$を計算するために`StartDelayPos`が立ち上がる。実際には位置計算のための割り算が始まってから立ち上がる`eavr`と、割り算が終わったことを示す`EndDivider`を使って以下のように`StartDelayPos`を立ち上げる：
@@ -665,10 +649,8 @@ mult_gen_2 SquareBeamPosition (
 また位置計算のための割り算が終わると`EndDivider`が立ち上がり、それによって`DelayPosStandby`はOFFになる。`DelayPosStandby & StartDelayPos`がONになるとビーム位置の2乗`BeamPosSquare`の計算を行なう。ここでは最終的なビーム位置の計算結果は-14で、それが得られた後に計算された2乗の値`BeamPosSquare`は(-14)×(-14) = 196と正しく計算されている。* |
 
 これで幅計算のための準備ができたので次からビーム幅の計算に移る。
-</details>
 
-<details>
-<summary>10. Calculation of Beam Width $\sigma_{X}$</summary>
+### 10. Calculation of Beam Width $\sigma_{X}$
 
 ビーム幅は
 
@@ -727,12 +709,10 @@ cordic_0 CalBeamWidth(
 | *今の場合`UnsignedBeamWidSquare`は102,938であるが、これのルートをとった320が`BeamWid`に出力されている。* |
 
 これでビーム位置と幅の計算を終えることができ、最後にその結果をもとにインターロック発報の可否を判断する。
-</details>
 
-<details>
-<summary>11. Interlock</summary>
+### 11. Interlock
 
-### Interlock with Beam Postion Calculation Results
+#### Interlock with Beam Postion Calculation Results
 
 位置の計算結果が閾値の上限`UpperThreshold`と下限`LowerThreshold`の間に入っていれば安全な状態であり、どちらかを超えた時にインターロックをかけるという条件でインターロック発報を行なうことにする。この条件は閾値の上限
 $P_{\mathrm{max}}$と下限
@@ -779,7 +759,7 @@ end
 |:--|
 | *ルート計算が終わり`EndSQRT`がONになると計算終了を示す`EndCal`が立ち上がると同時にインターロックの判断を始めるために`CompareNow`がONになる。この段階で計算結果を`status_BeamPos`として取り出しておく。CompareNowがONになった次のクロックで`StartInterlock`がONになり、`status_BeamPos`としてとっておいた位置計算の結果と閾値を比較してインターロック状態を決定する。今の場合`UpperDiffBeamPos`が正、`LowerDiffBeamPos`が負になっているため`PosInterlock`はOFFのままになっている。* |
 
-### Interlock with Beam Width Calculation Results
+#### Interlock with Beam Width Calculation Results
 
 幅の計算結果が閾値の下限`WidthThreshold`を上回っていれば安全な状態であり、この下限を下回った時にインターロックをかけるという条件でインターロック発報を行なうことにする。この条件は閾値
 $W_{\mathrm{min}}$について幅の計算結果$W$が
@@ -808,7 +788,7 @@ $W_{\mathrm{min}} - W$を`DiffBeamWid`として計算する。
 
 のどれか1つでもONになっていたらONにするという仕様になっている。
 
-もしそもそも今見ているビームの信号量が十分少ない(`SumQstrip` < 0)とき信号`beamintensity`がOFFになり(`[beamintensity`の計算をしている箇所](https://www.notion.so/PAPILLON-FW-Beam-Position-Width-Calculator-8051c44c0fc542b19bcf3e3a67934f88))、この時には計算による判断は行なわず、`status_Interlock`は
+もしそもそも今見ているビームの信号量が十分少ない(`SumQstrip` < 0)とき信号`beamintensity`がOFFになり( [`beamintensity`の計算をしている箇所](https://github.com/316higgs/PAPILLON_FW/blob/6787119781806ddae3bab32262212cd09f867e72/PAPILLON_v20220812/PAPILLON_v20220812.srcs/sources_1/imports/sources_1/imports/sources_1/new/ADC_INT.v#L901-L933) )、この時には計算による判断は行なわず、`status_Interlock`は
 
 - 外部からスクリプトで入力された`RegInterlock`
 - 直前のインターロック状態`status_Interlock`
@@ -860,10 +840,8 @@ assign INT_INTERLOCK       = status_Interlock;
 |:--|
 | *`CompareNow`がONになった次のクロックで`StartInterlock`がONになり、`beamintensity`がONの場合計算結果を用いたインターロックの判定を行なう。今の場合位置によるインターロック`PosInterlock`、幅による`WidInterlock`共にOFFで外部からのインターロック`RegInterlock`と直前のインターロック`status_Interlock`も共にOFFのため最終的なインターロックはOFFになる。
 またインターロック状態とビーム位置・幅の計算結果を`INT_INTERLOCK`, `BEAM_POSITION`, `BEAM_WIDTH`に出力する。* |
-</details>
 
-<details>
-<summary>12. Closing ADC_INT module</summary>
+### 12. Closing ADC_INT module
 
 ビーム幅計算まで終えると`EndCal`が立ち上がり、ADC_INT moduleを閉じる時にビーム位置・幅計算の終了のタイミングを示すパルス`INT_END`を出力させる。このパルス`INT_END`は`EndCal`とこれを1クロック遅らせた`ec_sync`を用いて作られる。
 
@@ -880,7 +858,7 @@ assign INT_TAG = ec_sync;
 ![Untitled 22](https://user-images.githubusercontent.com/58967550/185030744-4cdb906b-03ab-4d35-bdd9-88c3363fef99.png)
 |:--|
 | *計算が終わると`EndCal`が終わると1クロック遅れて`ec_sync`が立ち上がる。これを用いて計算終了のタイミングを示すパルス`INT_END`と計算終了状態を示す`INT_TAG`をADC_INT moduleのoutputとして吐き出させる。* |
-</details>
+
 
 # **I/O**
 
