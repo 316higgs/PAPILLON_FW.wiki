@@ -4,7 +4,7 @@ There are several items what we have to initialize, and this zsh script calls ea
 ```bash
 echo 'load ./setup/setup_XXXX.txt\n quit' | python rbcpshell_v2.py ${ip} 4660
 ```
-XXXX means each element what we should initialize(e.g. adc1, adc2, adc3...).
+XXXX means each element what we should initialize(e.g. adc1, adc2, adc3...). [This page](https://github.com/316higgs/PAPILLON_FW/wiki/Input-Parameters-of-PAPILLON) gives the list of input parameters of PAPILLON. 
 You can simply run this zsh script like this:
 
 ```bash
