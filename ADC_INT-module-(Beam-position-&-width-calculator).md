@@ -870,6 +870,7 @@ assign INT_TAG = ec_sync;
 | `STRIP_POSITION[15:0]` | input | SSEMのストリップ位置<br>実際に入力している値としてはmm表示した数字を100倍した数字(小数点以下は切り捨て)を16進数表示にしたものになっている。<br>e.g. -51.329 mmの場合は-5132を16進数表示した0xEBF4を入れる |
 | `THRESHOLD[15:0]` | input | ビーム位置に関する閾値<br>実際に入力している値はmm表示した数字を100倍した数字を16進数表示にしたものになっている。<br>e.g. 1.5 mmの場合は150を16進数表示した0x96を入れる |
 | `THRESHOLD_WIDTH[23:0]` | input | ビーム幅に関する閾値<br>単位はTHRESHOLDと同様 |
+| `REG_INTERLOCK` | input | インターロック状態の外部入力 |
 | `OFFSET[15:0]` | input | ビーム位置に対するoffset<br>単位は`STRIP_POSITION`や`BEAM_POSITION`と同様 |
 | `BEAM_POSITION[15:0]` | output | ビーム位置の計算結果<br>実際に出力している値はmm表示した数字を100倍した値 |
 | `BEAM_WIDTH[23:0]` | output | ビーム幅の計算結果<br>実際に出力している値はmm表示した数字を100倍した値 |
@@ -1035,8 +1036,7 @@ assign INT_TAG = ec_sync;
 
 | Signal Name | Signal Type | Description |
 | --- | --- | --- |
-| `WeightSumStandby` | reg | $\sum Q_{\mathrm{ch}}x_{\mathrm{ch}}$の計算のスタンバイを示す<br>ここに`StartWeightSum`がONになることで実際に各chの`Qstrip_x_xstrip`を足しあげていく
-<br>`SumStandby`に1クロック遅れて同期して立ち下がる |
+| `WeightSumStandby` | reg | $\sum Q_{\mathrm{ch}}x_{\mathrm{ch}}$の計算のスタンバイを示す<br>ここに`StartWeightSum`がONになることで実際に各chの`Qstrip_x_xstrip`を足しあげていく <br>`SumStandby`に1クロック遅れて同期して立ち下がる |
 | `StartWeightSum` | reg | $\sum Q_{\mathrm{ch}}x_{\mathrm{ch}}$の計算開始を示す<br>`StartSum`に1クロック遅れて同期していて、`WeightSumStandby`と合わせてONになることで $\sum Q_{\mathrm{ch}}x_{\mathrm{ch}}$の計算中になる |
 
 **■Get $Q_{\mathrm{ch}}x_{\mathrm{ch}}^2$**
