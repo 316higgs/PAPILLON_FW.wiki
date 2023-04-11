@@ -1,3 +1,15 @@
+## **0. Write Firmware to the External Memory
+We should input the `.bin` file of the firmware to the external memory in advance at the actual run. If a `.bin` file is already existed in the memory, FPGA will download the firmware from this automatically when a PAPILLON board lunches. You can input a `.bin` file into the external memory by the following procedures:
+1. Open hardware manager
+2. Find a FPGA by "Open target" -> "Auto Connect"
+3. Find "xc7a100t_0" and click "Add Configuration Memory Device"
+4. You need to specify a configuration memory part.
+   Manufactuary: Spansion
+   Density: 128
+   Configuration memory part: `s25fl128sxxxxx0-spi-x1_x2_x4`
+5. Select `.bin` file what you want to input.
+6. Reboot PAPILLON, and check the version if it is what you expect.
+
 ## **1. Initialization of PAPILLON board**
 Initialization of parameters in registers of PAPILLON board is operated by a script named `papillon_setup.zsh`.
 There are several items what we have to initialize, and this zsh script calls each configuration file and a python script named `rbcpshell_v2.py` for each initialization (So, you need to have `rbcpshell_v2.py` and other directories just as `./setup` etc). The format of each initialization is given as below:
