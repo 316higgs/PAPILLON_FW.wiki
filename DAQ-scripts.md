@@ -48,7 +48,15 @@ Once you complete initialization, you can check the connection between PC and PA
 tohoku@SedinoMacBook-Pro:~/PAPILLON_DAQ/papillon/RBCP$ ping 192.168.10.16
 ```
 
-## **3. Data Taking**
+## **3. Check FW version**
+You can check the version of PAPILLON firmware by the following script:
+```bash
+tohoku@SedinoMacBook-Pro:~/PAPILLON_DAQ/papillon/RBCP$ ./getPAPILLONver.sh
+>> RBCP>  00000000: 20 23 03 17
+```
+In this example, we can see that the firmware version is 2023.03.17.
+
+## **4. Data Taking**
 If you want take waveform which is sampled by PAPILLON ADC, you can use `./mini`. You can take data with the specified number of events as below:
 ```bash
 tohoku@SedinoMacBook-Pro:~/Downloads/PAPILLON_Display$ ./mini -n 10 -o rowdata/ADCINTdevelop.0812.800mVpp.3MHz.12_to_13ch.bin
