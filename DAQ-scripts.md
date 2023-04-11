@@ -1,4 +1,4 @@
-## **0. Write Firmware to the External Memory
+## **0. Write Firmware to the External Memory**
 We should input the `.bin` file of the firmware to the external memory in advance at the actual run. If a `.bin` file is already existed in the memory, FPGA will download the firmware from this automatically when a PAPILLON board lunches. You can input a `.bin` file into the external memory by the following procedures:
 1. Open hardware manager
 2. Find a FPGA by "Open target" -> "Auto Connect"
