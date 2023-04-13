@@ -862,7 +862,7 @@ assign INT_TAG = ec_sync;
 
 | Signal Name | Signal Type | Description |
 | --- | --- | --- |
-| `SYSCLK` | input | システムクロック<br>動作周波数は160 MHz = 0.625 nsec |
+| `SYSCLK` | input | システムクロック<br>動作周波数は160 MHz = 6.25 nsec |
 | `sRST` | input | システムのリセットをする信号 |
 | `WRITE_ENABLE` | input | データの書き込み中を示す信号<br>ADC_SiTCP_RAW moduleの中で波形データの書き込みが始まるとONになる |
 | `DATA_LENGTH[15:0]` | input | 1イベントあたりのデータ長<br>デフォルトは640 sample = 0x240 |
