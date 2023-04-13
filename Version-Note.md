@@ -3,5 +3,7 @@
 | Version<br>(written at 0x0) | Description |
 |:---------------------------:|:------------|
 | **PAPILLON_v20220812**      | Implemented automatic pedestal calculation and width condition. <br>Device test for check of position&width calculations with dummy signal was performed in Aug.12, 2022. |
-| **(*) PAPILLON_v20230314**      | Prepared memory address for width threshold. <br>Latency was 56.8 us. |
+| ** PAPILLON_v20230314**      | Prepared memory address for width threshold. <br>Latency was 56.8 us. |
 | **PAPILLON_v20230315**      | **(branch of v20230314)** <br>Implemented density calculation. <br>Prepared memory address for nominal width. |
+| ** PAPILLON_v20230411**      | Modified a memory map for mandatory interlock firing (access 0x70) |
+| **(*) PAPILLON_v20230412**   | Modified behavior of mandatory interlock firing <br>The value of 0x70 is immediately committed to the interlock status. |
