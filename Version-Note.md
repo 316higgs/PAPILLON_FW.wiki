@@ -7,4 +7,4 @@
 | **PAPILLON_v20230315**      | **(branch of v20230314)** <br>Implemented density calculation. <br>Prepared memory address for nominal width. |
 | **PAPILLON_v20230411**      | Modified a memory map for mandatory interlock firing (access 0x70) |
 | **PAPILLON_v20230412**   | Modified behavior of mandatory interlock firing <br>The value of 0x70 is immediately committed to the interlock status. |
-| **(*) PAPILLON_v2023041３**   | Debugged tag trigger mode. Wave form from SiTCP may shifted due to counting for tag trigger coming. |
+| **(*) PAPILLON_v2023041３**   | Debugged tag trigger mode. Wave form from SiTCP may shifted due to counting for tag trigger coming.<br>Added 24 bit counter for waiting for tag trigger. |
