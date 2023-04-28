@@ -3,9 +3,9 @@ We should input the `.bin` file of the firmware to the external memory in advanc
 1. Open hardware manager
 2. Find a FPGA by "Open target" -> "Auto Connect"
 3. Find "xc7a100t_0" and click "Add Configuration Memory Device"
-4. You need to specify a configuration memory part.
-   Manufactuary: Spansion
-   Density: 128
+4. You need to specify a configuration memory part.<br>
+   Manufactuary: Spansion<br>
+   Density: 128<br>
    Configuration memory part: `s25fl128sxxxxx0-spi-x1_x2_x4`
 5. Select `.bin` file what you want to input.
 6. Reboot PAPILLON, and check the version if it is what you expect.
