@@ -36,3 +36,19 @@ It should be noted that input values are multiplied by 100 and endian is inverte
 | File Name | Description | Memory Address | Default | Example |
 | :---: | :--- | :---: | :---: |:---: |
 | `./setup/mux_8.txt` | Set attenuator level | 0x38-3D | 0x0(1/1) | `wrb 0x38 0x55` |
+
+
+***
+
+
+## Address Map
+| Memory Address | Register Name | Bit Assign | Description | Default | Example |
+| :---: | :---: | :---: | :--- | :---: |:---: |
+| 0x38-3D | `REG_ATT_MUX[47:0]` | `{x3D_Reg[7:0]..x38_Reg[7:0]}` | Attenuator level | 0x55 (1/8) | `wrb 0x38 0x55` |
+| 0x7E-7F | `REG_THRESHOLD[15:0]` | `{x7E_Reg[7:0],7F_Reg[7:0]}` | Threshold of beam position | 0d150 (1.5 mm) | `wrs 0x7E 0x96` |
+| 0x20-22 | `REG_THRESHOLD_WIDTH[23:0]` | `{x20_Reg[7:0]..x22_Reg[7:0]}` | Threshold of beam width | ??? | `wrs 0x21 0x12C` |
+| 0x40-6F | `REG_STRIP_POSITION[383:0]` | `{x6F_Reg[7:0]..x40_Reg[7:0]}` | Strip position | see below | `wrs 0x40 0xF4EB` |
+| 0x70 | `REG_INTERLOCK[1:0]` | `x70_Reg[1:0]` | Manual interlock | 0 | `wrb 0x70 0x0` |
+| 0x06-07 | `REG_WINDOW[15:0]` | `{x06_Reg[7:0],x07_Reg[7:0]}` | Number of samples | 640 | `wrs 0x06 0x280` |
+| - | `REG_LEN[15:0]` | `{x06_Reg[7:0],x07_Reg[7:0],1b0}-1'b1` | Length of sent data #samples*2-1 | 1279 | hard-coded |
+| 0x08-09 | `REG_DELAY[15:0]` | `{x08_Reg[7:0],x09_Reg[7:0]}` | Delay of data sending | 0 | `wrs 0x08 0x0` |
