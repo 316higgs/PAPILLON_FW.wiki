@@ -6,6 +6,13 @@
 
 - [DAQ scripts](https://github.com/316higgs/PAPILLON_FW/wiki/DAQ-scripts) (How to run PAPILLON)
 
+***
+
+## Guides of analysis codes
+
+[This page](https://mercury-sardine-ef0.notion.site/PAPILLON-Analysis-3d2ee165502248a5a5ca28e6e22f8910?pvs=4) gives some guides of analysis codes and data stored in jnulsv.
+<br>(Please note that analysis codes are not included in the project file. You can get them from release page.)
+
 
 ***
 
