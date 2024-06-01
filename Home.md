@@ -1,4 +1,4 @@
-You can see descriptions with respect to each module from below:
+## List of manuals
 
 - [ADC_INT](https://github.com/316higgs/PAPILLON_FW/wiki/ADC_INT-module-(Beam-position-&-width-calculator)) (Beam position & width calculator)
 
@@ -6,6 +6,10 @@ You can see descriptions with respect to each module from below:
 
 - [DAQ scripts](https://github.com/316higgs/PAPILLON_FW/wiki/DAQ-scripts) (How to run PAPILLON)
 
+
+***
+
+## Conceptual image of the structure of the firmware
 The following picture shows the conceptual image of the PAPILLON firmware.
 <br>The letters above the gray shade are the names of the source files corresponding to the component.
 
